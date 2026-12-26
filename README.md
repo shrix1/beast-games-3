@@ -24,8 +24,8 @@ Vote for who wins "Beast Games: World Champions" (Season 3, Prime Video) and ask
 ## Every day
 
 ```bash
-node tools/get-photos.mjs   # once after cloning: the photos are not in git
 pnpm install
+node tools/get-photos.mjs && node scripts/build-og.mjs   # once after cloning: the photos are not in git
 pnpm dev                    # pages on :3000, needs scripts/serve.sh next to it for /api
 scripts/serve.sh --fake     # the built site with the real Worker on :8787, chat answers for free
 pnpm test                   # unit tests
