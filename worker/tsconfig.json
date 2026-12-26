@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": ["@cloudflare/workers-types"], "plugins": [], "incremental": false, "paths": { "@/*": ["../*"] } },
+  "include": ["./**/*.ts", "../lib/season.ts", "../lib/knowledge.ts"],
+  "exclude": []
+}

@@ -1,0 +1,22 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.vercel
+.data
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report
+.DS_Store
+.dev.vars
+.wrangler
+.photos
+.prod.vars
+# the photos are the show's, not ours: tools/get-photos.mjs fetches them, scripts/build-og.mjs makes the preview pictures
+/public/players
+/public/og
+/public/og.jpg
+# sketches
+/docs

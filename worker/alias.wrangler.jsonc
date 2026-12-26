@@ -1,0 +1,14 @@
+// The two other addresses. They only forward, so that search engines see one site and not three copies.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "beastgames3-alias",
+  "account_id": "741e0b7d58326eebd8f219993f452499", // shrix1
+  "main": "alias.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mrbeastgames3.shrix1.com", "custom_domain": true },
+    { "pattern": "bg.shrix1.com", "custom_domain": true }
+  ]
+}

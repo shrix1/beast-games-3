@@ -1,0 +1,27 @@
+// The site: finished pages from ../out plus /api. Deploy with tools/deploy.sh.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "beastgames3",
+  "account_id": "741e0b7d58326eebd8f219993f452499", // shrix1
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "beastgames3.shrix1.com", "custom_domain": true }],
+  "assets": { "directory": "../out", "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "404-page" },
+  "d1_databases": [{ "binding": "DB", "database_name": "beastgames3", "database_id": "c289bfaf-6ecf-4b2b-b568-3c6d7c5ee3a2", "migrations_dir": "migrations" }],
+  // Requests a minute, counted per Cloudflare location: the first brake, before anything touches the database.
+  // The limits per hour and day are in ../lib/limits.ts.
+  "ratelimits": [
+    { "name": "PERSON", "namespace_id": "3003", "simple": { "limit": 12, "period": 60 } },
+    { "name": "NETWORK", "namespace_id": "3004", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  // Measured on 2026-12-26 with real questions: this model costs 0.6 of Claude Haiku 5.5, because it counts the same text
+  // as fewer tokens. Its half-price "flex" tier needs six seconds for the first word instead of one to three, so it is not used.
+  "vars": { "MODEL": "openai/gpt-6-luna" },
+  // secrets, set with "wrangler secret put": AI_KEY (AI Gateway key), SALT and STATS_KEY (long random texts),
+  // TURNSTILE_SECRET (the bot check; without it, as on your own computer, there is no check)
+  "dev": { "host": "localhost", "port": 8787 },
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

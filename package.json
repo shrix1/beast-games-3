@@ -1,0 +1,36 @@
+{
+  "name": "beast-games-3",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
+    "test": "vitest run",
+    "test:pages": "vitest run --config vitest.built.config.ts",
+    "test:e2e": "playwright test",
+    "deploy": "tools/deploy.sh",
+    "stats": "node tools/stats.mjs"
+  },
+  "dependencies": {
+    "canvas-confetti": "1.9.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}
